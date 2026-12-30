@@ -1,0 +1,30 @@
+[
+  {
+    "listing": "/InfoVis.html",
+    "items": [
+      "/infovis/Infovis0_Vorbereitung.html",
+      "/infovis/Infovis1_Demo.html",
+      "/infovis/Infovis1_Script_eda.html",
+      "/infovis/Infovis1_Uebung.html"
+    ]
+  },
+  {
+    "listing": "/Statistic.html",
+    "items": [
+      "/statistic/Stat0_Vorbereitung.html",
+      "/statistic/Stat1_Uebung.html",
+      "/statistic/Stat2_Uebung.html",
+      "/statistic/Stat3_Uebung.html"
+    ]
+  },
+  {
+    "listing": "/SpatAn.html",
+    "items": [
+      "/spatan/Spatan0_Vorbereitung.html",
+      "/spatan/Spatan1_Uebung_A.html",
+      "/spatan/Spatan1_Uebung_B.html",
+      "/spatan/Spatan2_Uebung_A.html",
+      "/spatan/Spatan2_Uebung_B.html"
+    ]
+  }
+]
