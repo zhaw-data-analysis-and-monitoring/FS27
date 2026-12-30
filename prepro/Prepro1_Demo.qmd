@@ -140,6 +140,7 @@ strftime(date_posix, format = "%B")           # <3>
 ```{r}
 #| output: false
 
+# install.packages("lubridate")
 library("lubridate")
 
 month(date_posix)                             # <1>

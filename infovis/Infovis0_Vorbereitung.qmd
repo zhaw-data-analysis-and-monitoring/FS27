@@ -10,6 +10,13 @@ knitr:
 
 ## Preparation {#sec-infovis-preparation}
 
+For InfoVis 1, we will need the `ggplot2` package. Install it before the first lesson:
+
+```{r}
+#| eval: false
+
+install.packages("ggplot2")
+```
 
 You can download the datasets for the exercises from Moodle:
 

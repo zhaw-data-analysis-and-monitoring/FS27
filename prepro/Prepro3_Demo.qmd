@@ -27,6 +27,7 @@ Lets load the weather data (source MeteoSchweiz) from the last exercise.
 
 ```{r}
 
+# install.packages("readr")
 library("readr")
 
 weather <- read_delim("datasets/prepro/weather.csv", ",")
@@ -88,6 +89,7 @@ To solve this task, the month must first be extracted (the month is the *conveni
 Now the month **convenience variable** can be created. Without using `dplyr`, a new column can be added as follows:
 
 ```{r}
+# install.packages("lubridate")
 library("lubridate")
 
 weather$month <- month(weather$time)
@@ -96,6 +98,7 @@ weather$month <- month(weather$time)
 With `dplyr` the same command looks like this:
 
 ```{r}
+# install.packages("dplyr")
 library("dplyr")
 
 

@@ -40,6 +40,7 @@ Translated into R-code, this results in the following operation:
 
 ```{r}
 
+# install.packages("magrittr")
 library("magrittr")
 
 out <- as.numeric(temperature)      # 1. Convert to numeric
@@ -93,7 +94,7 @@ localities
 ```
 
 ```{r}
-# Load library
+# install.packages("dplyr")
 library("dplyr")
 
 inner_join(students, localities, by = "ZIP")
@@ -115,4 +116,29 @@ students <- data.frame(
 left_join(students, localities, by = c("Residence" = "ZIP"))
 ```
 
+## When to use quotes?
+
+A common question when learning tidyverse is: *when do I use quotes `"..."`, and when not?*
+
+**Use quotes** for:
+
+- File paths: `read_delim("data.csv")`
+- Package names: `library("dplyr")`
+- String *values*: `filter(stn == "REH")`
+
+**No quotes** for column names inside `dplyr` verbs:
+
+```{r}
+#| eval: false
+
+select(students, Student, ZIP)         # column names → no quotes
+filter(students, ZIP == 8006)          # numeric value → no quotes
+filter(students, Student == "Manuela") # string value → quotes
+```
+
+**Rule of thumb:** Inside `dplyr` functions (`select`, `filter`, `mutate`, `group_by`, `summarise`), column names are written **without** quotes. Use quotes only for string *values*.
+
+:::{.callout-note}
+There are exceptions — e.g. `select(all_of(c("col1", "col2")))` for programmatic selection — but for everyday use this rule holds.
+:::
 

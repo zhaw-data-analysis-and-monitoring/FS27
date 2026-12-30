@@ -9,77 +9,44 @@ index: 1
 
 
 
-In this demonstration, we'll start by loading the dataset *temperature_SHA_ZER.csv*, a refined version of the data from our previous lessons, PrePro1 and PrePro2. You can download this data from moodle:
+In this demonstration, we'll work with the dataset *temperature_SHA_ZER.csv*, containing hourly temperature measurements from two Swiss weather stations (SHA and ZER). You can download this data from moodle:
 
 ```{r}
-
+# install.packages("readr")
 library("readr")
 
 temperature <- read_delim("datasets/infovis/temperature_SHA_ZER.csv", ",")
+```
+
+`ggplot2` works best with data in *long format*, where each row is a single observation. The data is provided in long format below:
+
+```{r}
+#| echo: false
+
+library("tidyr")
+temperature_long <- pivot_longer(temperature, -time, names_to = "station", values_to = "temp")
 ```
 
 ```{r}
 #| echo: false
 #| purl: false
 
-knitr::kable(head(temperature))
+knitr::kable(head(temperature_long))
 ```
 
-## Base-plot vs. ggplot
+## ggplot Basics
 
-We can create a scatterplot in "Base-R" to compare dates and temperatures as follows:
-
-```{r}
-plot(temperature$time, temperature$SHA, type = "l", col = "red")
-lines(temperature$time, temperature$ZER, col = "blue")
-```
-
-In `ggplot`, the approach is more nuanced. A plot begins with `ggplot()`. This command specifies the dataset (`data =`) and the variables within the dataset that influence the plot (`mapping = aes()`).
+A ggplot plot begins with `ggplot()`, which specifies the dataset (`data =`) and the variables that influence the plot (`mapping = aes()`). At least one *layer* is required to represent data, added with `+`:
 
 ```{r}
+# install.packages("ggplot2")
 library("ggplot2")
 
-
-# Dataset: "temperature" | Influencing variables: "time" and "temp"
-ggplot(data = temperature, mapping = aes(time, SHA))
-```
-
-In ggplot, *at least one* "layer" is required to represent data, such as `geom_point()` for scatterplots, using the + operator. Unlike "piping" (`|>`), a layer is added with `+`.
-
-```{r}
-ggplot(data = temperature, mapping = aes(time, SHA)) +
-  # Layer: "geom_point" corresponds to points in a scatterplot
+ggplot(data = temperature_long, mapping = aes(time, temp)) +
   geom_point()
 ```
 
-Since inputs are expected in the order of `data = ` followed by `mapping =` in ggplot, we can omit these specifications.
-
-```{r}
-#| eval: false
-ggplot(temperature, aes(time, SHA)) +
-  geom_point()
-```
-
-## Long vs. wide
-
-As mentioned in PrePro 2, `ggplot2` is designed for *long tables*. Therefore, we need to transform the wide table into a long format:
-
-```{r}
-
-library("tidyr")
-
-
-temperature_long <- pivot_longer(temperature, -time, names_to = "station", values_to = "temp")
-```
-
-To colour-code different weather stations, we define variables that will influence the graphic, which are incorporated in the `aes()` function:
-
-```{r}
-ggplot(temperature_long, aes(time, temp, colour = station)) +
-  geom_point()
-```
-
-We can also add additional layers with lines:
+Variables in `aes()` control visual encoding — adding `colour =` colours by station:
 
 ```{r}
 ggplot(temperature_long, aes(time, temp, colour = station)) +
@@ -109,6 +76,7 @@ ggplot(temperature_long, aes(time, temp, colour = station)) +
 In our plot, the hourly data points are too detailed for a two-year visualisation. Using the *Split Apply Combine* technique (covered in PrePro 3), we can adjust the data resolution:
 
 ```{r}
+# install.packages("dplyr")
 library("dplyr")
 
 
