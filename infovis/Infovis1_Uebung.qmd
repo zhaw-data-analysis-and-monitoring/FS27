@@ -1,5 +1,5 @@
 ---
-date: 2024-03-19
+date: 2027-03-19
 lesson: InfoVis1
 topic: Plots & Facets
 index: 3
@@ -22,7 +22,7 @@ This exercise involves recreating the graphics from the @kovic2014 blog post. Si
 
 Please review the graphics in the blog post. The default settings for `ggplot2` were used in the blog post, which makes recreating the graphics easier. The links in the text refer to the original graphics, while the embedded plots have been recreated.
 
-First, let’s import the dataset *tagi_data_kanton.csv*.
+First, let’s import the dataset *tagi_data_kantone.csv*.
 
 ```{r}
 #| echo: true
@@ -35,7 +35,7 @@ canton <- read_delim("datasets/infovis/tagi_data_kantone.csv", ",")
 
 ## Task 1
 
-Your first task is to recreate the following plot from @kovic2014 using ggplot and the *tagi_data_kanton.csv* dataset:
+Your first task is to recreate the following plot from @kovic2014 using ggplot and the *tagi_data_kantone.csv* dataset:
 
 Here’s are some tips to get you started:
 

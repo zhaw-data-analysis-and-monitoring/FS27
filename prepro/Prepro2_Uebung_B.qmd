@@ -1,5 +1,5 @@
 ---
-date: 2024-02-27
+date: 2027-02-27
 lesson: PrePro2
 topic: Piping / Joins
 index: 3
@@ -43,6 +43,8 @@ sensor1_2 <- full_join(sensor1, sensor2, "Datetime")
 
 sensor_all <- full_join(sensor1_2, sensor3, by = "Datetime")
 
+sensor_all <- sensor_all |>
+  rename(datetime = Datetime, sensor1 = Sensor1, sensor2 = Sensor2, sensor3 = Sensor3)
 ```
 
 ```{r}

@@ -1,5 +1,5 @@
 ---
-date: 2024-03-05
+date: 2027-03-05
 lesson: PrePro3
 topic: Split-Apply-Combine
 index: 2
@@ -27,6 +27,7 @@ library("readr")
 
 sensors_long <- read_delim("datasets/prepro/sensors_long.csv", ",")
 
+sensors_long$Datetime <- as.POSIXct(sensors_long$Datetime, format = "%Y-%m-%dT%H:%M:%SZ", tz = "UTC")
 ```
 
 

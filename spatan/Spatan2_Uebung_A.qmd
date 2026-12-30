@@ -1,5 +1,5 @@
 ---
-date: 2024-04-30
+date: 2027-04-30
 lesson: SpatAn2
 topic: Vector Data
 index: 3
@@ -157,7 +157,7 @@ plot(trees_rast, col = "grey")
 plot(trees, add = TRUE, col = "red", pch = "x")
 ```
 
- we can now use the function `distance()` with `trees_rast` to calculate the distance to each tree:
+We can now use the function `distance()` with `trees_rast` to calculate the distance to each tree:
 
 ```{r}
 #| echo: true

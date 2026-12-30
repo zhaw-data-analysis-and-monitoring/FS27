@@ -1,5 +1,5 @@
 ---
-date: 2026-03-31
+date: 2027-03-31
 lesson: stat1
 topic: Statistic 1
 index: 1
