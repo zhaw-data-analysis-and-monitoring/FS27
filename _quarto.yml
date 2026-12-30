@@ -37,7 +37,7 @@ execute:
     
 book:
   title: "Data Analysis and Monitoring"
-  subtitle: "FS26"
+  subtitle: "FS27"
   sidebar: 
     logo: images/zhaw_sw_pos.png
     collapse-level: 1
