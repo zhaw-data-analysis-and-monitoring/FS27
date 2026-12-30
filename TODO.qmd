@@ -1,24 +1,3 @@
 
 # ToDos für die nächste Durchführung 2027
 
-
-## Generell
-
-- Library calls nicht am anfang des scripts, sondern erst wenn man die jeweilige function braucht. ist einfacher aus didaktischen gründen
-- installation von packages zwar vorher einfordern, beim jeweiligen library call aber nochmal erwähnen
-
-
-## Prepro 2
-
-Wir hatten häufig die folgende Frage: "When do we use quotes, when dont we?". Mit tidyverse brachte mich diese Frage etwas in Verlegenheit, aber eigentlich gibt es dazu ja schon ein paar Regeln. Diese könnten wir sowohl hier wie auch in Reme platzieren (jeweils mit kleinen Beispielen und Fusszeilen für die Ausnahmen).
-
-Siehe https://stackoverflow.com/q/78188191/4139249
-
-## InfoVis 1:
-
-- Demo: 
-  - Ganzer Teil mit der Wide Table entfernen und direkt eine Long table zur Verfügung stellen (pivot_* kennen die Studis nicht)
-  - Demo signifikant kürzen
-- Zu diesem Zeitpunkt sind die Studis fit und können die Übungen Problemlos lösen.
-
-
